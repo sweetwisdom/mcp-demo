@@ -1,12 +1,17 @@
 import { promises as fs } from 'fs';
 import path from 'path';
-import { Project } from '../models/Project.js';
+import { fileURLToPath } from 'url';
+
 
 export class ProjectRepository {
   private dataPath: string;
   private projects: any[] = [];
 
   constructor() {
+    // 获取当前文件的目录路径
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+    
     // 优先尝试从 dist/resources 读取（生产环境）
     const distPath = path.join(__dirname, 'resources', 'projects.json');
     const srcPath = path.join(__dirname, 'src', 'resources', 'projects.json');
