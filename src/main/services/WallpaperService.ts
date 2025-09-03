@@ -1,5 +1,5 @@
 import https from 'https';
-import { WallpaperInfo } from '../models/Project.js';
+import { WallpaperInfo } from '../models/Project';
 
 export class WallpaperService {
   async getRandomWallpaper(resolution: string = '1920x1080', market: string = 'zh-CN'): Promise<WallpaperInfo> {

@@ -1,4 +1,4 @@
-import { WallpaperService } from '../services/WallpaperService.js';
+import { WallpaperService } from '../services/WallpaperService';
 
 export class WallpaperController {
   private wallpaperService: WallpaperService;

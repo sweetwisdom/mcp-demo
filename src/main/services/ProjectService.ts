@@ -1,5 +1,5 @@
-import { Project } from '../models/Project.js';
-import { ProjectRepository } from '../repositories/ProjectRepository.js';
+import { Project } from '../models/Project';
+import { ProjectRepository } from '../repositories/ProjectRepository';
 
 export class ProjectService {
   private projectRepository: ProjectRepository;

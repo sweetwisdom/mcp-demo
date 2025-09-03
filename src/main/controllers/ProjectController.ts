@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { Project } from '../models/Project.js';
-import { ProjectService } from '../services/ProjectService.js';
+
+import { Project } from '../models/Project';
+import { ProjectService } from '../services/ProjectService';
 
 export class ProjectController {
   private projectService: ProjectService;
