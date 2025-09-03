@@ -9,12 +9,12 @@ export default {
     {
       file: 'dist/index.cjs',
       format: 'cjs',
-      sourcemap: true
+      sourcemap: false
     },
     {
       file: 'dist/index.mjs',
       format: 'esm',
-      sourcemap: true
+      sourcemap: false
     }
   ],
   plugins: [

@@ -62,6 +62,15 @@ npm run build
 npm start
 ```
 
+### 构建输出
+构建完成后，`dist` 目录将包含：
+```
+dist/
+├── index.js              # 统一的 CommonJS 入口文件
+└── resources/            # 复制的资源文件
+    └── projects.json     # 项目数据文件
+```
+
 ## 架构设计
 
 本项目采用分层架构设计，参考 Spring Boot 的目录结构：
