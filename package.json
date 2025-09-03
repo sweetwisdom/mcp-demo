@@ -1,0 +1,28 @@
+{
+  "name": "mcp-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "tsc -w",
+    "start": "node dist/index.js",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "rollup": "^4.22.4",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "typescript": "^5.6.2",
+    "rimraf": "^5.0.5",
+    "tslib": "^2.6.2",
+    "rollup-plugin-copy": "^3.5.0"
+  }
+}

@@ -1,0 +1,57 @@
+import { promises as fs } from 'fs';
+import path from 'path';
+import { Project } from '../models/Project.js';
+
+export class ProjectRepository {
+  private dataPath: string;
+  private projects: Project[] = [];
+
+  constructor() {
+    // 优先尝试从 dist/resources 读取（生产环境）
+    const distPath = path.join(process.cwd(), 'resources', 'projects.json');
+    const srcPath = path.join(process.cwd(), 'src', 'resources', 'projects.json');
+    
+    // 检查文件是否存在，优先使用 dist 路径
+    try {
+      const fsSync = require('fs');
+      if (fsSync.existsSync(distPath)) {
+        this.dataPath = distPath;
+      } else {
+        this.dataPath = srcPath;
+      }
+    } catch (error) {
+      // 如果无法检查文件存在性，默认使用 dist 路径
+      this.dataPath = distPath;
+    }
+  }
+
+  async initialize(): Promise<void> {
+    try {
+      const data = await fs.readFile(this.dataPath, 'utf-8');
+      this.projects = JSON.parse(data);
+    } catch (error) {
+      console.error('读取项目数据失败:', error);
+      this.projects = [];
+    }
+  }
+
+  async saveProjects(): Promise<void> {
+    await fs.writeFile(this.dataPath, JSON.stringify(this.projects, null, 2));
+  }
+
+  getAllProjects(): Project[] {
+    return this.projects;
+  }
+
+  getProjectCount(): number {
+    return this.projects.length;
+  }
+
+  findProjectByName(projectName: string): Project | undefined {
+    return this.projects.find(p => p.name === projectName || p.name.includes(projectName));
+  }
+
+  addProject(project: Project): void {
+    this.projects.push(project);
+  }
+}

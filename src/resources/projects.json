@@ -1,0 +1,37 @@
+[
+  {
+    "name": "晨曦计划",
+    "startDate": "2024-03-01",
+    "description": "开发下一代人工智能交互平台，专注于自然语言处理与多模态学习。",
+    "investment": 5000000,
+    "progress": 65
+  },
+  {
+    "name": "蓝海战略",
+    "startDate": "2024-01-15",
+    "description": "企业级数字化转型解决方案，帮助传统制造业提升自动化水平。",
+    "investment": 3000000,
+    "progress": 80
+  },
+  {
+    "name": "星链网络",
+    "startDate": "2024-05-10",
+    "description": "构建低轨道卫星通信网络，为偏远地区提供高速互联网接入服务。",
+    "investment": 12000000,
+    "progress": 45
+  },
+  {
+    "name": "绿色能源创新",
+    "description": "开发新一代太阳能电池板技术，提升能源转换效率，降低生产成本",
+    "startDate": "2024-06-01",
+    "investment": 8000000,
+    "progress": 15
+  },
+  {
+    "name": "光伏发电项目",
+    "description": "建设分布式光伏发电系统，为工业园区提供清洁能源",
+    "startDate": "2024-07-15",
+    "investment": 5000000,
+    "progress": 10
+  }
+]
