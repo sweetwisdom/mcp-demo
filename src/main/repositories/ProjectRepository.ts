@@ -4,7 +4,7 @@ import { Project } from '../models/Project.js';
 
 export class ProjectRepository {
   private dataPath: string;
-  private projects: Project[] = [];
+  private projects: any[] = [];
 
   constructor() {
     // 优先尝试从 dist/resources 读取（生产环境）
@@ -39,7 +39,7 @@ export class ProjectRepository {
     await fs.writeFile(this.dataPath, JSON.stringify(this.projects, null, 2));
   }
 
-  getAllProjects(): Project[] {
+  getAllProjects(): any[] {
     return this.projects;
   }
 
@@ -47,11 +47,13 @@ export class ProjectRepository {
     return this.projects.length;
   }
 
-  findProjectByName(projectName: string): Project | undefined {
-    return this.projects.find(p => p.name === projectName || p.name.includes(projectName));
+  findProjectByName(projectName: string): any {
+    return this.projects.find((p: any) => p.name === projectName || p.name.includes(projectName));
   }
 
-  addProject(project: Project): void {
+  addProject(project: any): void {
     this.projects.push(project);
   }
 }
+
+module.exports = { ProjectRepository };

@@ -5,11 +5,18 @@ import copy from 'rollup-plugin-copy';
 
 export default {
   input: 'src/main/index.ts',
-  output: {
-    file: 'dist/index.js',
-    format: 'cjs',
-    sourcemap: false
-  },
+  output: [
+    {
+      file: 'dist/index.cjs',
+      format: 'cjs',
+      sourcemap: true
+    },
+    {
+      file: 'dist/index.mjs',
+      format: 'esm',
+      sourcemap: true
+    }
+  ],
   plugins: [
     nodeResolve(),
     commonjs(),
