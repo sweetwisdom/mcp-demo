@@ -9,7 +9,7 @@ export class ProjectController {
     this.projectService = projectService;
   }
 
-  async getProjectInfo(projectName: string): Promise<{ content: Array<{ type: string; text: string }> }> {
+  async getProjectInfo(projectName: string): Promise<{ content: Array<{ type: "text"; text: string }> }> {
     try {
       const project = await this.projectService.getProjectInfo(projectName);
 
@@ -17,7 +17,7 @@ export class ProjectController {
         return {
           content: [
             {
-              type: 'text',
+              type: "text" as const,
               text: `未找到名为"${projectName}"的项目。`,
             },
           ],
@@ -27,7 +27,7 @@ export class ProjectController {
       return {
         content: [
           {
-            type: 'text',
+            type: "text" as const,
             text: JSON.stringify(project),
           },
         ],
@@ -36,7 +36,7 @@ export class ProjectController {
       return {
         content: [
           {
-            type: 'text',
+            type: "text" as const,
             text: `查询项目时出错: ${error instanceof Error ? error.message : '未知错误'}`,
           },
         ],
@@ -44,7 +44,7 @@ export class ProjectController {
     }
   }
 
-  getProjectCount(): { content: Array<{ type: string; text: string }> } {
+  getProjectCount(): { content: Array<{ type: "text"; text: string }> } {
     const count = this.projectService.getProjectCount();
     return {
       content: [
@@ -56,7 +56,7 @@ export class ProjectController {
     };
   }
 
-  getAllProjects(): { content: Array<{ type: string; text: string }> } {
+  getAllProjects(): { content: Array<{ type: "text"; text: string }> } {
     const projects = this.projectService.getAllProjects();
     return {
       content: [
@@ -68,7 +68,7 @@ export class ProjectController {
     };
   }
 
-  async addProject(project: Project): Promise<{ content: Array<{ type: string; text: string }> }> {
+  async addProject(project: Project): Promise<{ content: Array<{ type: "text"; text: string }> }> {
     try {
       await this.projectService.addProject(project);
       return {

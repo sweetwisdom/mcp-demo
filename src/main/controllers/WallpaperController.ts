@@ -7,14 +7,14 @@ export class WallpaperController {
     this.wallpaperService = wallpaperService;
   }
 
-  async getRandomWallpaper(resolution: string = '1920x1080', market: string = 'zh-CN'): Promise<{ content: Array<{ type: string; text: string }> }> {
+  async getRandomWallpaper(resolution: string = '1920x1080', market: string = 'zh-CN'): Promise<{ content: Array<{ type: 'text'; text: string }> }> {
     try {
       const wallpaperInfo = await this.wallpaperService.getRandomWallpaper(resolution, market);
       
       return {
         content: [
           {
-            type: 'text',
+            type: 'text' as const,
             text: JSON.stringify(wallpaperInfo, null, 2),
           },
         ],

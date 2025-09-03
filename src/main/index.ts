@@ -1,7 +1,6 @@
-// import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-// import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js')
-const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js')
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+// https://www.npmjs.com/package/@modelcontextprotocol/sdk
 import { z } from 'zod';
 
 import { AppConfig } from './config/AppConfig.js';
@@ -53,6 +52,7 @@ server.tool(
   {},
   async () => {
     return projectController.getAllProjects();
+  
   }
 );
 
@@ -92,11 +92,11 @@ async function main() {
   try {
     // 初始化项目数据
     await projectRepository.initialize();
-    
+
     // 启动MCP服务器
     const transport = new StdioServerTransport();
     await server.connect(transport);
-    
+
     console.error('MCP项目查询服务已启动，等待大模型调用...');
   } catch (error) {
     console.error('启动服务器时出错:', error);

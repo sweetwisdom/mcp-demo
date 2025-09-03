@@ -8,8 +8,8 @@ export class ProjectRepository {
 
   constructor() {
     // 优先尝试从 dist/resources 读取（生产环境）
-    const distPath = path.join(process.cwd(), 'resources', 'projects.json');
-    const srcPath = path.join(process.cwd(), 'src', 'resources', 'projects.json');
+    const distPath = path.join(__dirname, 'resources', 'projects.json');
+    const srcPath = path.join(__dirname, 'src', 'resources', 'projects.json');
     
     // 检查文件是否存在，优先使用 dist 路径
     try {
@@ -19,6 +19,7 @@ export class ProjectRepository {
       } else {
         this.dataPath = srcPath;
       }
+      console.log('⚠️:[ this.dataPath ]🎈：', this.dataPath)
     } catch (error) {
       // 如果无法检查文件存在性，默认使用 dist 路径
       this.dataPath = distPath;
@@ -56,4 +57,4 @@ export class ProjectRepository {
   }
 }
 
-module.exports = { ProjectRepository };
+// module.exports = { ProjectRepository };
