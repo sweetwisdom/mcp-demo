@@ -1,13 +1,13 @@
 {
   "name": "mcp-demo",
   "version": "1.0.0",
-  "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
   "types": "dist/types/index.d.ts",
   "scripts": {
     "build": "rollup -c",
     "dev": "tsc -w",
+    "mcp-test": "node  preview.js",
     "start": "node dist/index.mjs",
     "clean": "rimraf dist",
     "prebuild": "npm run clean"
