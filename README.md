@@ -2,6 +2,10 @@
 
 一个基于 Model Context Protocol (MCP) 的项目查询服务器，采用 TypeScript 开发，具有 Spring Boot 风格的目录结构。
 
+<a href="https://glama.ai/mcp/servers/@sweetwisdom/mcp-demo">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@sweetwisdom/mcp-demo/badge" alt="Project Query Server MCP server" />
+</a>
+
 ## 项目结构
 
 ```
